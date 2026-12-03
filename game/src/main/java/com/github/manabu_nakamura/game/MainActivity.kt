@@ -117,6 +117,10 @@ class MainActivity : ComponentActivity() {
                         for (i in 0 until MAX) {
                             Row(
                                 Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        10.dp
+                                    )
                                     .toggleable(
                                         list[i],
                                         role = Role.Checkbox,
@@ -143,10 +147,6 @@ class MainActivity : ComponentActivity() {
                                             }
                                         }
                                     )
-                                    .padding(
-                                        10.dp
-                                    )
-                                    .fillMaxWidth()
                             ) {
                                 Checkbox(
                                     list[i],
