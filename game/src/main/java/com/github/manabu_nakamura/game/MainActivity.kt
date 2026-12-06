@@ -3,23 +3,25 @@ package com.github.manabu_nakamura.game
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
@@ -60,42 +61,19 @@ class MainActivity : ComponentActivity() {
                     isAppearanceLightStatusBars = !isSystemInDarkTheme()
                     isAppearanceLightNavigationBars = !isSystemInDarkTheme()
                 }
-                var message by rememberSaveable {
-                    mutableStateOf(
-                        getString(
-                            R.string.message0,
-                            MAX - 1
-                        )
-                    )
-                }
-                val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(
-                    rememberTopAppBarState()
-                )
-                Scaffold(
-                    Modifier
-                        .fillMaxSize()
-                        .nestedScroll(
-                            scrollBehavior.nestedScrollConnection
-                        ),
-                    {
-                        TopAppBar(
-                            {
-                                Text(
-                                    message
-                                )
-                            },
-                            scrollBehavior = scrollBehavior
+                Surface {
+                    var message by rememberSaveable {
+                        mutableStateOf(
+                            getString(
+                                R.string.message0,
+                                MAX - 1
+                            )
                         )
                     }
-                ) {
                     Column(
-                        Modifier
-                            .verticalScroll(
-                                rememberScrollState()
-                            )
-                            .padding(
-                                it
-                            )
+                        Modifier.verticalScroll(
+                            rememberScrollState()
+                        )
                     ) {
                         var answer by rememberSaveable {
                             mutableIntStateOf(
@@ -114,6 +92,11 @@ class MainActivity : ComponentActivity() {
                                 false
                             }.toMutableStateList()
                         }//list[0 ~ MAX - 1] = false
+                        Spacer(
+                            Modifier.height(
+                                60.dp
+                            )
+                        )
                         for (i in 0 until MAX) {
                             Row(
                                 Modifier
@@ -162,7 +145,20 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         }
+                        Spacer(
+                            Modifier.windowInsetsBottomHeight(
+                                WindowInsets.systemBars
+                            )
+                        )
                     }
+                    Text(
+                        "\n" + message,
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                MaterialTheme.colorScheme.surfaceContainer
+                            )
+                    )
                 }
             }
         }
