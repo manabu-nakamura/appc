@@ -31,6 +31,7 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.github.manabu_nakamura.game.ui.theme.GameTheme
 
@@ -157,7 +158,8 @@ class MainActivity : ComponentActivity() {
                             .fillMaxWidth()
                             .background(
                                 MaterialTheme.colorScheme.surfaceContainer
-                            )
+                            ),
+                        fontSize = 20.sp
                     )
                 }
             }
