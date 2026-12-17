@@ -366,9 +366,10 @@ class MainActivity : ComponentActivity() {
                                 )
                         )
 /*                        val painter = rememberAsyncImagePainter(
-                            ImageRequest.Builder(
-                                LocalContext.current
-                            )
+                            ImageRequest
+                                .Builder(
+                                    LocalContext.current
+                                )
                                 .data(
                                     uri
                                 )
