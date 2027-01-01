@@ -157,11 +157,11 @@ class MainActivity : ComponentActivity() {
                     }
                     val localDensity = LocalDensity.current
                     Column(
-                        Modifier.onGloballyPositioned { layoutCoordinates ->
+                        Modifier.onGloballyPositioned {
                             with(
                                 localDensity
                             ) {
-                                height = layoutCoordinates.size.height.toDp()
+                                height = it.size.height.toDp()
                             }
                         }
                     ) {
