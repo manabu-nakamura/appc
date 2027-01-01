@@ -11,10 +11,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
@@ -25,11 +25,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -37,7 +39,7 @@ import com.github.manabu_nakamura.game.ui.theme.GameTheme
 
 class MainActivity : ComponentActivity() {
     private companion object {
-        private const val MAX = 20
+        private const val MAX = 40
     }
 
     override fun onCreate(
@@ -71,6 +73,11 @@ class MainActivity : ComponentActivity() {
                             )
                         )
                     }
+                    var height by remember {
+                        mutableStateOf(
+                            0.dp
+                        )
+                    }
                     Column(
                         Modifier.verticalScroll(
                             rememberScrollState()
@@ -95,19 +102,15 @@ class MainActivity : ComponentActivity() {
                         }//list[0 ~ MAX - 1] = false
                         Spacer(
                             Modifier.height(
-                                60.dp
+                                height
                             )
                         )
                         for (i in 0 until MAX) {
                             Row(
                                 Modifier
                                     .fillMaxWidth()
-                                    .padding(
-                                        10.dp
-                                    )
                                     .toggleable(
                                         list[i],
-                                        role = Role.Checkbox,
                                         onValueChange = {
                                             count++
                                             message = getString(
@@ -152,15 +155,36 @@ class MainActivity : ComponentActivity() {
                             )
                         )
                     }
-                    Text(
-                        "\n" + message,
-                        Modifier
-                            .fillMaxWidth()
-                            .background(
-                                MaterialTheme.colorScheme.surfaceContainer
-                            ),
-                        fontSize = 20.sp
-                    )
+                    val localDensity = LocalDensity.current
+                    Column(
+                        Modifier.onGloballyPositioned { layoutCoordinates ->
+                            with(
+                                localDensity
+                            ) {
+                                height = layoutCoordinates.size.height.toDp()
+                            }
+                        }
+                    ) {
+                        Spacer(
+                            Modifier
+                                .fillMaxWidth()
+                                .windowInsetsTopHeight(
+                                    WindowInsets.systemBars
+                                )
+                                .background(
+                                    MaterialTheme.colorScheme.surfaceContainer
+                                )
+                        )
+                        Text(
+                            message,
+                            Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    MaterialTheme.colorScheme.surfaceContainer
+                                ),
+                            fontSize = 20.sp
+                        )
+                    }
                 }
             }
         }
